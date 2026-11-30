@@ -1,0 +1,11 @@
+numpy
+scipy
+matplotlib
+qiskit>=2.0
+qiskit-aer
+qiskit-algorithms>=0.4
+pyscf
+ffsim
+qiskit-addon-sqd
+pennylane
+qiskit-ibm-runtime

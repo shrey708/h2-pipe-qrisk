@@ -1,0 +1,88 @@
+{
+  "segment": {
+    "D_mm": 914.4,
+    "t_mm": 10.31,
+    "P_MPa": 5.861,
+    "flaw_len_mm": 40.0
+  },
+  "rows": [
+    {
+      "a_t": 0.05,
+      "ours": 11.854608726754035,
+      "helpr_anderson": 11.854608726754035,
+      "helpr_api_deep": 12.454046209081188,
+      "helpr_api_surface": 1.9893751900796595
+    },
+    {
+      "a_t": 0.1,
+      "ours": 17.69195652084339,
+      "helpr_anderson": 17.69195652084339,
+      "helpr_api_deep": 17.800540815510885,
+      "helpr_api_surface": 3.7554113471897583
+    },
+    {
+      "a_t": 0.15,
+      "ours": 23.56870452744535,
+      "helpr_anderson": 23.56870452744535,
+      "helpr_api_deep": 21.842930861276592,
+      "helpr_api_surface": 5.667064288254366
+    },
+    {
+      "a_t": 0.2,
+      "ours": 30.307408220777287,
+      "helpr_anderson": 30.307408220777287,
+      "helpr_api_deep": 25.13466576058668,
+      "helpr_api_surface": 7.676159939000776
+    },
+    {
+      "a_t": 0.25,
+      "ours": 38.36894442396537,
+      "helpr_anderson": 38.36894442396537,
+      "helpr_api_deep": 29.142138923200005,
+      "helpr_api_surface": 10.173128201825799
+    },
+    {
+      "a_t": 0.3,
+      "ours": 48.099656337660825,
+      "helpr_anderson": 48.099656337660825,
+      "helpr_api_deep": 32.92370071116697,
+      "helpr_api_surface": 12.717090995754873
+    },
+    {
+      "a_t": 0.4,
+      "ours": 54.53922006662435,
+      "helpr_anderson": 54.539220066624345,
+      "helpr_api_deep": 39.013243752978305,
+      "helpr_api_surface": 18.422008719590615
+    },
+    {
+      "a_t": 0.5,
+      "ours": 59.69367628617301,
+      "helpr_anderson": 59.693676286173,
+      "helpr_api_deep": 43.73753611817737,
+      "helpr_api_surface": 25.908987763068744
+    },
+    {
+      "a_t": 0.6,
+      "ours": 63.89289909156717,
+      "helpr_anderson": 63.892899091567166,
+      "helpr_api_deep": 48.35080240249175,
+      "helpr_api_surface": 32.484609620295274
+    },
+    {
+      "a_t": 0.7,
+      "ours": 67.3330152073437,
+      "helpr_anderson": 67.3330152073437,
+      "helpr_api_deep": 50.63692685379531,
+      "helpr_api_surface": 40.229273774999626
+    },
+    {
+      "a_t": 0.8,
+      "ours": 70.15508820454319,
+      "helpr_anderson": 70.15508820454319,
+      "helpr_api_deep": 51.67112592650516,
+      "helpr_api_surface": 47.399566681516816
+    }
+  ],
+  "max_rel_diff_vs_helpr_anderson": 2.220446049250313e-16
+}

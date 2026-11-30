@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atoms to Assets: Hydrogen Pipeline Risk</title>
+<style>
+/* layout: one reading column; figures and tables sit on cards inside it */
+:root{--bg:#FAF9FD;--surface:#FFFFFF;--ink:#1A1438;--muted:#5A5475;--line:#DDD9EC;--accent:#6D4AFF;--indigo:#2A2160;--teal:#13A394;
+--s-qae:#6D4AFF;--s-is:#13A394;--s-sus:#C2570C;--s-mc:#B02A7C;--warn:#8A5A00;--warnbg:#FFF4D6;--qfill:#EFEAFF;--cfill:#FFFFFF;
+--display:Georgia,'Times New Roman',serif;--body:Calibri,'Segoe UI',Candara,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1A1438;--surface:#231C48;--ink:#EEEAFB;--muted:#B3ACD0;--line:#3A3168;--accent:#9B85FF;--indigo:#C9C0F5;--teal:#2DD4BF;
+--s-qae:#8F78FF;--s-is:#1FB5A3;--s-sus:#DD7A33;--s-mc:#D9609A;--warn:#F2C96B;--warnbg:#3A3014;--qfill:#33287A;--cfill:#231C48}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1A1438;--surface:#231C48;--ink:#EEEAFB;--muted:#B3ACD0;--line:#3A3168;--accent:#9B85FF;--indigo:#C9C0F5;--teal:#2DD4BF;
+--s-qae:#8F78FF;--s-is:#1FB5A3;--s-sus:#DD7A33;--s-mc:#D9609A;--warn:#F2C96B;--warnbg:#3A3014;--qfill:#33287A;--cfill:#231C48}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);color:var(--indigo);text-wrap:balance;margin:0}
+h1{font-size:34px;line-height:1.15}h2{font-size:24px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18.5px;margin-top:6px}
+p{margin:0;max-width:70ch}section{display:flex;flex-direction:column;gap:14px}
+.lede{font-size:19px;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}nav a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.tile b{display:block;font:600 24px var(--display);color:var(--indigo);font-variant-numeric:tabular-nums}.tile span{color:var(--muted);font-size:14px}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto}
+figure svg{display:block;min-width:640px;width:100%;height:auto;color:var(--ink)}figure.narrow svg{min-width:320px;max-width:460px}
+figcaption{color:var(--muted);font-size:14.5px;margin-top:8px;max-width:74ch}
+.grid{stroke:var(--line);stroke-width:1}.tick,.axis,.lab,.bs,.al,.sm{fill:var(--muted);font:12px var(--body)}.lab{fill:var(--ink);font-size:12.5px}.sm{font-size:11.5px}
+.ln{fill:none;stroke-width:2}.pt{stroke:var(--surface);stroke-width:2}
+.s-qae{stroke:var(--s-qae)}.s-is{stroke:var(--s-is)}.s-sus{stroke:var(--s-sus)}.s-mc{stroke:var(--s-mc)}
+circle.s-qae{fill:var(--s-qae)}circle.s-is{fill:var(--s-is)}circle.s-sus{fill:var(--s-sus)}circle.s-mc{fill:var(--s-mc)}circle.pt{stroke:var(--surface)}
+.band{fill:var(--accent);opacity:.12}
+.box rect{fill:var(--cfill);stroke:var(--muted);stroke-width:1.2}.box.q rect{fill:var(--qfill);stroke:var(--accent);stroke-width:2}
+.bt{fill:var(--ink);font:600 13px var(--body)}.chipq{fill:var(--accent);font-weight:600}.arr line,.arr path{stroke:currentColor;stroke-width:1.4;fill:none}.al{font-style:italic}
+.wire{stroke:var(--muted);stroke-width:1.2}.gate{fill:var(--cfill);stroke:var(--ink);stroke-width:1.2}.gateq{fill:var(--qfill);stroke:var(--accent);stroke-width:1.6}
+.link{stroke:var(--accent);stroke-width:1.6}.dot{fill:var(--accent)}.dash{fill:none;stroke:var(--muted);stroke-dasharray:5 4;stroke-width:1.2}
+.cell{fill:var(--cfill);stroke:var(--muted);stroke-width:1.2}.cell.on{fill:var(--accent);stroke:var(--accent)}.ct{font:600 13px var(--body);fill:var(--ink)}.ct.on{fill:#FFFFFF}
+.ray{stroke:var(--accent);stroke-width:2}.arc{fill:none;stroke:var(--muted);stroke-width:1.2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}.key i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:3px;border:1.6px solid var(--muted);background:var(--cfill)}.key i.q{border-color:var(--accent);background:var(--qfill)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}details{font-size:14.5px;color:var(--muted)}summary{cursor:pointer}
+.note{background:var(--warnbg);color:var(--ink);border-left:4px solid var(--warn);padding:12px 14px;border-radius:4px}
+.eq{font:italic 17px/1.7 var(--display);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:nowrap;max-width:none}
+.eq small{font:13.5px var(--body);font-style:normal;color:var(--muted);margin-left:14px;white-space:normal}
+ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;max-width:72ch}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--teal);border-color:var(--teal)}.chip.stub{color:var(--warn);border-color:var(--warn)}
+code{font-size:.92em}
+</style></head><body><main>
+<header><section>
+<h1>Atoms to assets: how hydrogen chemistry feeds a pipeline failure probability</h1>
+<p class="lede">Working draft for the qBraid Quantum Applications Hackathon, Challenge 2. Scenario: an X52 gas transmission segment carrying a 20% hydrogen blend, with geometry, pressure and flaw statistics taken from Sandia's HELPR demonstration case.</p>
+<nav aria-label="Sections"><a href="#idea">The idea</a><a href="#finding">Main finding</a><a href="#inputs">Inputs and HELPR check</a><a href="#part1">Part 1 quantum detail</a><a href="#handoff">The hand-off</a><a href="#part2">Part 2 quantum detail</a><a href="#hardware">Hardware rehearsal</a><a href="#limits">Assumptions and hurdles</a></nav>
+</section></header>
+
+<section id="idea"><h2>The idea in one picture</h2>
+<p>Two places use a quantum computer, shaded violet. Part 1 computes how strongly hydrogen binds inside the steel. Part 2 estimates how likely the segment is to fail, given that number and the usual engineering uncertainties. Everything between them is classical physics from the literature.</p>
+<figure><svg viewBox="0 0 980 250" role="img" aria-label="Pipeline: a quantum electronic-structure step supplies a binding energy, classical physics converts it to toughness in hydrogen, a risk model turns that into a limit state, and classical samplers or quantum amplitude estimation give the failure probability used for integrity decisions.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<g class="box q"><rect x="10" y="70" width="170" height="110" rx="6"/></g>
+<text class="bt" x="95" y="96" text-anchor="middle">1 Electronic structure</text>
+<text class="bs" x="95" y="118" text-anchor="middle">energy of the Fe and H</text><text class="bs" x="95" y="134" text-anchor="middle">fragment (active space)</text>
+<text class="bs chipq" x="95" y="164" text-anchor="middle">quantum target · partial</text>
+<g class="box"><rect x="230" y="70" width="170" height="110" rx="6"/></g>
+<text class="bt" x="315" y="96" text-anchor="middle">Bridge physics</text>
+<text class="bs" x="315" y="118" text-anchor="middle">Sieverts, trap occupancy,</text><text class="bs" x="315" y="134" text-anchor="middle">decohesion</text>
+<text class="bs" x="315" y="164" text-anchor="middle">classical · working</text>
+<g class="box"><rect x="450" y="70" width="170" height="110" rx="6"/></g>
+<text class="bt" x="535" y="96" text-anchor="middle">2 Risk model</text>
+<text class="bs" x="535" y="118" text-anchor="middle">toughness in H2 versus</text><text class="bs" x="535" y="134" text-anchor="middle">crack driving force</text>
+<text class="bs" x="535" y="164" text-anchor="middle">classical · checked vs HELPR</text>
+<g class="box"><rect x="670" y="20" width="170" height="90" rx="6"/></g>
+<text class="bt" x="755" y="46" text-anchor="middle">Classical estimators</text>
+<text class="bs" x="755" y="68" text-anchor="middle">importance sampling,</text><text class="bs" x="755" y="84" text-anchor="middle">subset simulation, FORM</text>
+<g class="box q"><rect x="670" y="140" width="170" height="90" rx="6"/></g>
+<text class="bt" x="755" y="166" text-anchor="middle">Amplitude estimation</text>
+<text class="bs" x="755" y="188" text-anchor="middle">9-qubit circuit, simulator</text>
+<text class="bs chipq" x="755" y="212" text-anchor="middle">quantum · working</text>
+<g class="box"><rect x="880" y="80" width="90" height="90" rx="6"/></g>
+<text class="bt" x="925" y="112" text-anchor="middle">Decision</text><text class="bs" x="925" y="132" text-anchor="middle">inspect,</text><text class="bs" x="925" y="148" text-anchor="middle">derate, repair</text>
+<g class="arr"><line x1="180" y1="125" x2="228" y2="125" marker-end="url(#ah)"/><line x1="400" y1="125" x2="448" y2="125" marker-end="url(#ah)"/>
+<line x1="620" y1="110" x2="668" y2="72" marker-end="url(#ah)"/><line x1="620" y1="140" x2="668" y2="180" marker-end="url(#ah)"/>
+<line x1="840" y1="70" x2="878" y2="108" marker-end="url(#ah)"/><line x1="840" y1="182" x2="878" y2="146" marker-end="url(#ah)"/></g>
+<text class="al" x="204" y="116" text-anchor="middle">E_b, χ</text><text class="al" x="424" y="116" text-anchor="middle">K_IH</text>
+<text class="al" x="636" y="82" text-anchor="middle">g(u)</text><text class="al" x="636" y="176" text-anchor="middle">g(u)</text>
+<text class="al" x="866" y="76" text-anchor="middle">P_f</text><text class="al" x="866" y="182" text-anchor="middle">P_f</text>
+<text class="bs" x="95" y="206" text-anchor="middle">a classical number leaves</text><text class="bs" x="95" y="222" text-anchor="middle">this box, not a quantum state</text>
+<text class="bs" x="315" y="206" text-anchor="middle">exp(E_b / kT) makes this</text><text class="bs" x="315" y="222" text-anchor="middle">step very sensitive</text>
+</svg><figcaption>The binding energy E_b and the decohesion slope χ are the only quantities passed from atoms to engineering. They set the toughness in hydrogen, K_IH, which the risk model compares with the crack driving force.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>What runs today</th><th>Status</th></tr></thead><tbody>
+<tr><td>1 Electronic structure</td><td>Sampling workflow validated on a 16-qubit test molecule. Fault-tolerant cost estimated for an Fe and H fragment. The iron energies themselves are not yet trustworthy.</td><td><span class="chip stub">partial</span></td></tr>
+<tr><td>Bridge physics</td><td>Sieverts' law, trap occupancy, decohesion law. One agreeing measurement.</td><td><span class="chip ok">working</span></td></tr>
+<tr><td>2 Risk model</td><td>Crack solution matches HELPR exactly. Inputs from the HELPR demo and the literature.</td><td><span class="chip ok">working</span></td></tr>
+<tr><td>Classical estimators</td><td>Monte Carlo, FORM, importance sampling, subset simulation.</td><td><span class="chip ok">working draft</span></td></tr>
+<tr><td>Amplitude estimation</td><td>9-qubit circuit with iterative QAE on a noiseless simulator, plus a gate-level noise rehearsal.</td><td><span class="chip ok">working</span></td></tr>
+</tbody></table></div></section>
+
+<section id="finding"><h2>Main finding: better chemistry narrows a risk band that spans orders of magnitude</h2>
+<div class="tiles">
+<div class="tile"><b>@@PF_EXACT@@</b><span>failure probability if the binding energy were known exactly</span></div>
+<div class="tile"><b>@@PF_001@@</b><span>with 0.01 eV uncertainty (our target)</span></div>
+<div class="tile"><b>@@PF_043@@</b><span>with 0.043 eV uncertainty (chemical accuracy)</span></div>
+<div class="tile"><b>@@PF_02@@</b><span>with 0.2 eV uncertainty (spread in the literature)</span></div>
+</div>
+<p>Every other input is held fixed. Only the uncertainty attached to one atomic-scale number changes, and the computed risk moves by a factor of about @@RATIO_SIG@@ between the literature-level spread and the target.</p>
+<figure>@@CHART_SIG@@<figcaption>Computed failure probability of the segment against the uncertainty of the hydrogen binding energy. The value at the far left is the limit of an exactly known energy. Hover a point for values.</figcaption></figure>
+<details><summary>Table view</summary><div class="scroll"><table><thead><tr><th>Uncertainty (eV)</th><th>P_f</th></tr></thead><tbody>@@ROWS_SIG@@</tbody></table></div></details>
+<p>The reason is the exponential in the trap occupancy, exp(E_b / kT). At room temperature kT is about 0.025 eV, so a small shift in E_b moves the occupancy a lot.</p>
+<figure>@@CHART_EB@@<figcaption>Failure probability against the binding energy itself, with no uncertainty on it. The shaded band is chemical accuracy around the textbook value.</figcaption></figure>
+<details><summary>Table view</summary><div class="scroll"><table><thead><tr><th>E_b (eV)</th><th>P_f</th></tr></thead><tbody>@@ROWS_EB@@</tbody></table></div></details>
+<p class="note">Read these as a sensitivity result, not a prediction. They are conditional on a flaw about 25% through the wall already being present, as in the HELPR demo. The decohesion model lets toughness fall to a third of its air value, which is harsher than measurements suggest. Chemical accuracy is not enough in this model. The target would have to be near 0.01 eV, and part of the real spread is physical variation between trap sites that no calculation removes.</p></section>
+
+<section id="inputs"><h2>Inputs and the HELPR cross-check</h2>
+<div class="scroll"><table><thead><tr><th>Input</th><th>Value used</th><th>Source</th></tr></thead><tbody>
+<tr><td>Pipe</td><td>X52, 36 in diameter, 0.406 in wall</td><td>HELPR probabilistic demo</td></tr>
+<tr><td>Maximum pressure</td><td>Normal, mean 850 psi, s.d. 20 psi, cut at ±3 s.d.</td><td>HELPR probabilistic demo</td></tr>
+<tr><td>Flaw depth</td><td>Lognormal, median 24.5% of wall, sigma 0.17, capped at 80%</td><td>HELPR probabilistic demo</td></tr>
+<tr><td>Flaw length</td><td>1.575 in (40 mm), fixed</td><td>HELPR probabilistic demo</td></tr>
+<tr><td>Hydrogen</td><td>20% by volume</td><td>Scenario choice. HELPR's poster case uses 0 to 20%</td></tr>
+<tr><td>Toughness in air, base metal</td><td>Lognormal, median 120 MPa·m^½, sigma 0.12</td><td>Vintage X46 and X52 base metal reported at 100 to 150</td></tr>
+<tr><td>Toughness in air, weld case</td><td>Lognormal, median 55 MPa·m^½, sigma 0.20</td><td>Vintage weld metal near 40, X52 girth weld 52, a further X52 weld-region test 74</td></tr>
+<tr><td>Binding energy</td><td>0.311 eV (30 kJ/mol), uncertainty varied</td><td>Grain-boundary value used in phase-field embrittlement models</td></tr>
+<tr><td>Decohesion slope χ</td><td>0.89</td><td>Best fit to atomistic calculations on iron</td></tr>
+<tr><td>Hydrogen solubility</td><td>0.077 wppm per root MPa</td><td>Sieverts' constant for ferritic pipeline steel</td></tr>
+</tbody></table></div>
+<p>For reference, ASME B31.12 sets 55 MPa·m^½ as the minimum toughness in hydrogen, and the HELPR demo uses that value directly. Our model instead starts from toughness in air and degrades it through the bridge, because that is where the binding energy enters.</p>
+<h3>Crack driving force against HELPR</h3>
+<p>We installed Sandia HELPR 2.1 from its GitHub source and compared stress intensity factors for this segment at 850 psi. Our implementation matches HELPR's Anderson option to machine precision (largest relative difference @@HELPR_MAXDIFF@@). HELPR's independent API 579 solution at the deepest point of the flaw differs by @@API_LO@@% to @@API_HI@@%, so the Anderson form is mostly on the conservative side.</p>
+<div class="scroll"><table><thead><tr><th>Flaw depth</th><th>Ours</th><th>HELPR, Anderson</th><th>HELPR, API 579 deepest point</th></tr></thead><tbody>@@HELPR_ROWS@@</tbody></table></div>
+<p>Values are in MPa·m^½. With weld-level toughness the same flaw gives a @@WELD@@ failure probability with the blend and @@WELD0@@ without hydrogen. That case is not credible as a field estimate, since such a pipe would not have survived its pressure test. We use it only as a stressed instance for small circuits.</p>
+<h3>Does the bridge agree with a measurement?</h3>
+<p>Published tests report that X52 lost 37% of its fracture toughness in 6.9 MPa hydrogen. With the textbook binding energy the bridge predicts @@DROP_MODEL@@%. The binding energy that reproduces the measurement exactly is @@E_CAL@@ eV. For the 20% blend in this segment the same model predicts a @@DROP_BLEND@@% loss.</p>
+<p class="note">One agreeing data point is not a validation. Another study measured only a 2% drop for X52 base metal at 6.3 MPa. A model with one trap energy cannot explain both.</p></section>
+
+<section id="part1"><h2>Part 1 in detail: from atoms to qubits to an energy</h2>
+<div class="key"><span><i></i>runs on a classical computer</span><span><i class="q"></i>runs on a quantum computer</span></div>
+<figure><svg viewBox="0 0 960 250" role="img" aria-label="Information flow for Part 1. Classical steps prepare a Hamiltonian for a small fragment, a quantum circuit produces bitstrings, and classical post-processing turns them into an energy.">
+<g class="box"><rect x="10" y="20" width="200" height="74" rx="6"/></g><text class="bt" x="110" y="46" text-anchor="middle">Atoms</text><text class="bs" x="110" y="66" text-anchor="middle">iron cluster with and</text><text class="bs" x="110" y="82" text-anchor="middle">without one hydrogen</text>
+<g class="box"><rect x="255" y="20" width="200" height="74" rx="6"/></g><text class="bt" x="355" y="46" text-anchor="middle">Orbitals</text><text class="bs" x="355" y="66" text-anchor="middle">mean-field (Hartree-Fock)</text><text class="bs" x="355" y="82" text-anchor="middle">calculation</text>
+<g class="box"><rect x="500" y="20" width="200" height="74" rx="6"/></g><text class="bt" x="600" y="46" text-anchor="middle">Active space</text><text class="bs" x="600" y="66" text-anchor="middle">keep the N orbitals where</text><text class="bs" x="600" y="82" text-anchor="middle">electrons interact strongly</text>
+<g class="box"><rect x="745" y="20" width="205" height="74" rx="6"/></g><text class="bt" x="847" y="46" text-anchor="middle">Hamiltonian H</text><text class="bs" x="847" y="66" text-anchor="middle">N² one-body and N⁴</text><text class="bs" x="847" y="82" text-anchor="middle">two-body numbers</text>
+<g class="box"><rect x="745" y="156" width="205" height="74" rx="6"/></g><text class="bt" x="847" y="182" text-anchor="middle">Encoding</text><text class="bs" x="847" y="202" text-anchor="middle">Jordan-Wigner: 2N qubits,</text><text class="bs" x="847" y="218" text-anchor="middle">one per spin orbital</text>
+<g class="box q"><rect x="500" y="156" width="200" height="74" rx="6"/></g><text class="bt" x="600" y="182" text-anchor="middle">Circuit on the device</text><text class="bs" x="600" y="202" text-anchor="middle">prepare a trial state,</text><text class="bs" x="600" y="218" text-anchor="middle">measure every qubit</text>
+<g class="box"><rect x="255" y="156" width="200" height="74" rx="6"/></g><text class="bt" x="355" y="182" text-anchor="middle">Subspace solve</text><text class="bs" x="355" y="202" text-anchor="middle">diagonalise H inside the</text><text class="bs" x="355" y="218" text-anchor="middle">sampled configurations</text>
+<g class="box"><rect x="10" y="156" width="200" height="74" rx="6"/></g><text class="bt" x="110" y="182" text-anchor="middle">Binding energy</text><text class="bs" x="110" y="202" text-anchor="middle">E(Fe) + E(H) − E(Fe with H)</text><text class="bs" x="110" y="218" text-anchor="middle">gives E_b</text>
+<g class="arr"><line x1="210" y1="57" x2="253" y2="57" marker-end="url(#ah)"/><line x1="455" y1="57" x2="498" y2="57" marker-end="url(#ah)"/><line x1="700" y1="57" x2="743" y2="57" marker-end="url(#ah)"/>
+<line x1="847" y1="94" x2="847" y2="154" marker-end="url(#ah)"/><line x1="745" y1="193" x2="702" y2="193" marker-end="url(#ah)"/><line x1="500" y1="193" x2="457" y2="193" marker-end="url(#ah)"/><line x1="255" y1="193" x2="212" y2="193" marker-end="url(#ah)"/></g>
+<text class="al" x="722" y="140" text-anchor="end">integrals h_pq, h_pqrs</text><text class="al" x="722" y="184" text-anchor="middle">gates</text><text class="al" x="478" y="184" text-anchor="middle">bitstrings</text><text class="al" x="233" y="184" text-anchor="middle">energies</text>
+</svg><figcaption>Only one box is quantum. It receives a list of gates and returns measured bitstrings. Geometry, orbitals, the choice of active space and the final diagonalisation are all classical.</figcaption></figure>
+
+<h3>The Hamiltonian</h3>
+<p>The problem handed to the quantum computer is the standard electronic-structure Hamiltonian restricted to the active space. Its coefficients are integrals computed classically.</p>
+<p class="eq">H = Σ<sub>pq</sub> h<sub>pq</sub> a<sup>†</sup><sub>p</sub> a<sub>q</sub> + ½ Σ<sub>pqrs</sub> h<sub>pqrs</sub> a<sup>†</sup><sub>p</sub> a<sup>†</sup><sub>r</sub> a<sub>s</sub> a<sub>q</sub> + E<sub>core</sub><small>a<sup>†</sup> creates and a removes an electron in an orbital</small></p>
+<p>For the 8-orbital test molecule that is 64 one-body and 4,096 two-body coefficients. The exact answer lives in a space of 3,136 electron configurations. That space grows combinatorially with the number of orbitals, which is the part classical exact methods cannot keep up with.</p>
+
+<h3>The encoding: one qubit per spin orbital</h3>
+<figure><svg viewBox="0 0 760 150" role="img" aria-label="Sixteen qubits in two groups of eight. Each qubit stands for one spin orbital. The five lowest orbitals of each spin are occupied, shown as ones.">
+<text class="bs" x="184" y="30" text-anchor="middle">spin-up orbitals 7 to 0</text><text class="bs" x="576" y="30" text-anchor="middle">spin-down orbitals 7 to 0</text>
+<g>
+<rect class="cell" x="40" y="44" width="36" height="36"/><rect class="cell" x="76" y="44" width="36" height="36"/><rect class="cell" x="112" y="44" width="36" height="36"/>
+<rect class="cell on" x="148" y="44" width="36" height="36"/><rect class="cell on" x="184" y="44" width="36" height="36"/><rect class="cell on" x="220" y="44" width="36" height="36"/><rect class="cell on" x="256" y="44" width="36" height="36"/><rect class="cell on" x="292" y="44" width="36" height="36"/>
+<rect class="cell" x="432" y="44" width="36" height="36"/><rect class="cell" x="468" y="44" width="36" height="36"/><rect class="cell" x="504" y="44" width="36" height="36"/>
+<rect class="cell on" x="540" y="44" width="36" height="36"/><rect class="cell on" x="576" y="44" width="36" height="36"/><rect class="cell on" x="612" y="44" width="36" height="36"/><rect class="cell on" x="648" y="44" width="36" height="36"/><rect class="cell on" x="684" y="44" width="36" height="36"/>
+</g>
+<g text-anchor="middle"><text class="ct" x="58" y="67">0</text><text class="ct" x="94" y="67">0</text><text class="ct" x="130" y="67">0</text><text class="ct on" x="166" y="67">1</text><text class="ct on" x="202" y="67">1</text><text class="ct on" x="238" y="67">1</text><text class="ct on" x="274" y="67">1</text><text class="ct on" x="310" y="67">1</text>
+<text class="ct" x="450" y="67">0</text><text class="ct" x="486" y="67">0</text><text class="ct" x="522" y="67">0</text><text class="ct on" x="558" y="67">1</text><text class="ct on" x="594" y="67">1</text><text class="ct on" x="630" y="67">1</text><text class="ct on" x="666" y="67">1</text><text class="ct on" x="702" y="67">1</text></g>
+<text class="bs" x="380" y="112" text-anchor="middle">1 = orbital occupied, 0 = empty. This bitstring is the Hartree-Fock starting configuration, 10 electrons.</text>
+<text class="bs" x="380" y="132" text-anchor="middle">A measured bitstring is one electron configuration. The true state is a weighted mix of many.</text>
+</svg><figcaption>Jordan-Wigner encoding for the 16-qubit test case. The iron and hydrogen toy uses 7 orbitals, so 14 qubits.</figcaption></figure>
+<p class="eq">a<sup>†</sup><sub>p</sub> → ½ (X<sub>p</sub> − iY<sub>p</sub>) Z<sub>p−1</sub> … Z<sub>0</sub><small>the string of Z gates keeps track of the sign electrons pick up when they swap</small></p>
+
+<h3>The near-term circuit</h3>
+<figure><svg viewBox="0 0 900 318" role="img" aria-label="Circuit sketch with four spin-up and four spin-down qubits: set occupations, rotate orbitals, apply phases that depend on pairs of occupied orbitals, rotate back, and measure.">
+<g class="sm" text-anchor="middle"><text x="96" y="16">1 occupy</text><text x="216" y="16">2 rotate orbitals</text><text x="446" y="16">3 phase by pair occupation</text><text x="676" y="16">4 rotate back</text><text x="800" y="16">5 measure</text></g>
+<g class="sm" text-anchor="end"><text x="56" y="48">up 0</text><text x="56" y="78">up 1</text><text x="56" y="108">up 2</text><text x="56" y="138">up 3</text><text x="56" y="188">down 0</text><text x="56" y="218">down 1</text><text x="56" y="248">down 2</text><text x="56" y="278">down 3</text></g>
+<g class="wire"><line x1="64" y1="44" x2="850" y2="44"/><line x1="64" y1="74" x2="850" y2="74"/><line x1="64" y1="104" x2="850" y2="104"/><line x1="64" y1="134" x2="850" y2="134"/><line x1="64" y1="184" x2="850" y2="184"/><line x1="64" y1="214" x2="850" y2="214"/><line x1="64" y1="244" x2="850" y2="244"/><line x1="64" y1="274" x2="850" y2="274"/></g>
+<g><rect class="gate" x="84" y="32" width="24" height="24"/><rect class="gate" x="84" y="62" width="24" height="24"/><rect class="gate" x="84" y="172" width="24" height="24"/><rect class="gate" x="84" y="202" width="24" height="24"/></g>
+<g class="ct" text-anchor="middle"><text x="96" y="49">X</text><text x="96" y="79">X</text><text x="96" y="189">X</text><text x="96" y="219">X</text></g>
+<rect class="gateq" x="146" y="30" width="140" height="118" rx="4"/><rect class="gateq" x="146" y="170" width="140" height="118" rx="4"/>
+<g class="bt" text-anchor="middle"><text x="216" y="86">orbital rotation</text><text x="216" y="226">orbital rotation</text></g><g class="sm" text-anchor="middle"><text x="216" y="104">network of Givens gates</text><text x="216" y="244">same angles for both spins</text></g>
+<g class="link"><line x1="336" y1="44" x2="336" y2="74"/><line x1="366" y1="74" x2="366" y2="104"/><line x1="396" y1="104" x2="396" y2="134"/><line x1="336" y1="184" x2="336" y2="214"/><line x1="366" y1="214" x2="366" y2="244"/><line x1="396" y1="244" x2="396" y2="274"/>
+<line x1="446" y1="44" x2="446" y2="184"/><line x1="476" y1="74" x2="476" y2="214"/><line x1="506" y1="104" x2="506" y2="244"/><line x1="536" y1="134" x2="536" y2="274"/></g>
+<g class="dot"><circle cx="336" cy="44" r="4.5"/><circle cx="336" cy="74" r="4.5"/><circle cx="366" cy="74" r="4.5"/><circle cx="366" cy="104" r="4.5"/><circle cx="396" cy="104" r="4.5"/><circle cx="396" cy="134" r="4.5"/>
+<circle cx="336" cy="184" r="4.5"/><circle cx="336" cy="214" r="4.5"/><circle cx="366" cy="214" r="4.5"/><circle cx="366" cy="244" r="4.5"/><circle cx="396" cy="244" r="4.5"/><circle cx="396" cy="274" r="4.5"/>
+<circle cx="446" cy="44" r="4.5"/><circle cx="446" cy="184" r="4.5"/><circle cx="476" cy="74" r="4.5"/><circle cx="476" cy="214" r="4.5"/><circle cx="506" cy="104" r="4.5"/><circle cx="506" cy="244" r="4.5"/><circle cx="536" cy="134" r="4.5"/><circle cx="536" cy="274" r="4.5"/></g>
+<g class="sm" text-anchor="middle"><text x="366" y="306">same spin, neighbours</text><text x="492" y="306">same orbital, opposite spins</text></g>
+<rect class="gateq" x="606" y="30" width="140" height="118" rx="4"/><rect class="gateq" x="606" y="170" width="140" height="118" rx="4"/>
+<g class="bt" text-anchor="middle"><text x="676" y="92">inverse rotation</text><text x="676" y="232">inverse rotation</text></g>
+<g><rect class="gate" x="788" y="32" width="24" height="24"/><rect class="gate" x="788" y="62" width="24" height="24"/><rect class="gate" x="788" y="92" width="24" height="24"/><rect class="gate" x="788" y="122" width="24" height="24"/><rect class="gate" x="788" y="172" width="24" height="24"/><rect class="gate" x="788" y="202" width="24" height="24"/><rect class="gate" x="788" y="232" width="24" height="24"/><rect class="gate" x="788" y="262" width="24" height="24"/></g>
+<g class="ct" text-anchor="middle"><text x="800" y="49">M</text><text x="800" y="79">M</text><text x="800" y="109">M</text><text x="800" y="139">M</text><text x="800" y="189">M</text><text x="800" y="219">M</text><text x="800" y="249">M</text><text x="800" y="279">M</text></g>
+</svg><figcaption>The local unitary cluster Jastrow (LUCJ) circuit, drawn for four orbitals. Each violet link is a two-qubit phase gate. The links only join qubits that sit next to each other on IBM's heavy-hex layout, which is why this form is used on hardware.</figcaption></figure>
+<p class="eq">|ψ⟩ = e<sup>K</sup> e<sup>iJ</sup> e<sup>−K</sup> |HF⟩,&nbsp;&nbsp; J = Σ<sub>pq</sub> J<sub>pq</sub> n<sub>p</sub> n<sub>q</sub><small>K rotates orbitals, J adds a phase when orbitals p and q are both occupied. Angles come from a classical coupled-cluster calculation</small></p>
+<p>For the 16-qubit test case the real circuit is @@LUCJ_CX@@ two-qubit gates at depth @@LUCJ_DEPTH@@ before routing to a device. The device is never asked for an energy. It is asked for bitstrings, and the energy comes from diagonalising H classically inside the set of configurations that were sampled. This is sample-based quantum diagonalisation.</p>
+<div class="scroll"><table><thead><tr><th>Shots</th><th>Distinct bitstrings</th><th>Subspace size</th><th>Error (mHa)</th></tr></thead><tbody>@@SQD_ROWS@@</tbody></table></div>
+<p>In our noiseless test the error stops improving near 17 mHa even at two million shots, because the circuit keeps returning the same few dozen configurations. Classical coupled cluster on the same problem is off by @@CCSD_ERR@@ mHa, and chemical accuracy is 1.6 mHa. This matches published criticism of the method. It is why we do not claim an advantage on today's hardware.</p>
+
+<h3>How hard is one iron and hydrogen bond?</h3>
+<p>Before any trap site, we tested the simplest relevant system: a single iron atom bonded to a single hydrogen. Standard classical methods, run by us in two basis sets, disagree with each other by more than two electron volts.</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Basis set</th><th>Bond energy (eV)</th><th>Caveat</th></tr></thead><tbody>@@FEH_ROWS@@
+<tr><td><b>Experiment</b></td><td></td><td><b>1.59 ± 0.08</b></td><td>measured at 0 K</td></tr>
+<tr><td><b>Best published theory</b></td><td></td><td><b>1.86</b></td><td>high-order coupled cluster, extrapolated</td></tr></tbody></table></div>
+<p>Our values run from @@FEH_LO@@ to @@FEH_HI@@ eV. Even the best published calculation sits 0.27 eV from experiment, and its authors report that in a small basis set very high-order coupled cluster predicts the wrong ground state. Our main finding needs about 0.01 eV. This is the honest case for the chemistry being a quantum-computing target, and also the measure of how far away it is.</p>
+<p class="note">Our numbers are quick calculations, several of them not fully converged, as the caveat column says. They show the spread a non-specialist gets from standard tools. They are not reference values. The one check that passed cleanly is that the active-space curve separates into a correct iron atom plus hydrogen atom at long distance.</p>
+
+<h3>The fault-tolerant route, where the advantage claim sits</h3>
+<p>On an error-corrected machine the same Hamiltonian is solved by quantum phase estimation. The Hamiltonian is loaded as a block encoding (qubitisation of a double-factorised form), and phase estimation reads the energy to a chosen precision ε.</p>
+<p class="eq">cost ≈ (π λ / 2ε) × (gates per block encoding)<small>λ is the sum of the magnitudes of the Hamiltonian coefficients</small></p>
+<div class="scroll"><table><thead><tr><th>Active orbitals</th><th>Qubits to encode</th><th>Logical qubits in total</th><th>Toffoli gates</th></tr></thead><tbody>@@FT_ROWS@@</tbody></table></div>
+<p>These are our estimates for one iron atom and one hydrogen at 1.6 mHa. A real trap site needs several iron atoms, so it lies beyond the last row. Reaching the 0.01 eV target from the main finding means a precision of about 0.4 mHa, roughly four times the gate count shown.</p></section>
+
+<section id="handoff"><h2>The hand-off between the two parts</h2>
+<p>Nothing quantum passes from Part 1 to Part 2. Part 1 delivers a number with an error bar. Classical physics converts it into a toughness, and that toughness enters the failure condition that Part 2 evaluates.</p>
+<p class="eq">c = S √p<sub>H2</sub><small>Sieverts' law: hydrogen dissolved in the lattice at hydrogen partial pressure p</small></p>
+<p class="eq">θ = c / (c + e<sup>−E<sub>b</sub>/kT</sup>)<small>fraction of trap sites holding hydrogen. This is where the binding energy enters</small></p>
+<p class="eq">K<sub>IH</sub> = K<sub>IC</sub> √(1 − χθ)<small>toughness in hydrogen from toughness in air</small></p>
+<p class="eq">g = K<sub>IH</sub> − K<sub>applied</sub>(flaw depth, pressure)<small>the segment fails when g ≤ 0</small></p></section>
+
+<section id="part2"><h2>Part 2 in detail: a failure probability as a quantum amplitude</h2>
+<p>Part 2 has no Hamiltonian. It is a counting problem. The uncertain inputs are written into qubit registers, a flag qubit marks the combinations that fail, and the algorithm estimates how much of the state carries the flag.</p>
+<h3>The encoding: a grid of scenarios in superposition</h3>
+<p>Each uncertain input is cut into 2ⁿ levels and stored as a binary index. Three qubits give eight levels of flaw depth, three give eight levels of toughness, two give four levels of binding energy. Together that is 256 scenarios, and the amplitude of each scenario is the square root of its probability. In the draft run @@FAIL_STATES@@ of the 256 scenarios fail.</p>
+<figure><svg viewBox="0 0 900 262" role="img" aria-label="Amplitude estimation circuit. Three input registers and one flag qubit pass through a state preparation A, then a Grover block repeated k times made of a flag reflection, the inverse of A, a reflection about zero and A again. Only the flag qubit is measured.">
+<g class="sm" text-anchor="end"><text x="150" y="50">flaw depth, 3 qubits</text><text x="150" y="100">toughness, 3 qubits</text><text x="150" y="150">binding energy, 2 qubits</text><text x="150" y="210">flag: failed?, 1 qubit</text></g>
+<g class="wire"><line x1="160" y1="46" x2="860" y2="46"/><line x1="160" y1="96" x2="860" y2="96"/><line x1="160" y1="146" x2="860" y2="146"/><line x1="160" y1="206" x2="860" y2="206"/></g>
+<rect class="gateq" x="190" y="26" width="90" height="200" rx="4"/><text class="bt" x="235" y="120" text-anchor="middle">A</text><text class="sm" x="235" y="140" text-anchor="middle">load scenarios</text><text class="sm" x="235" y="155" text-anchor="middle">and set flag</text>
+<rect class="dash" x="320" y="14" width="400" height="232" rx="6"/><text class="sm" x="520" y="258" text-anchor="middle">Grover block Q, repeated k times</text>
+<rect class="gate" x="340" y="190" width="60" height="32" rx="4"/><text class="bt" x="370" y="211" text-anchor="middle">Z</text><text class="sm" x="370" y="180" text-anchor="middle">flip sign</text><text class="sm" x="370" y="166" text-anchor="middle">if failed</text>
+<rect class="gateq" x="430" y="26" width="80" height="200" rx="4"/><text class="bt" x="470" y="124" text-anchor="middle">A†</text><text class="sm" x="470" y="144" text-anchor="middle">undo</text>
+<rect class="gate" x="540" y="26" width="70" height="200" rx="4"/><text class="bt" x="575" y="124" text-anchor="middle">S₀</text><text class="sm" x="575" y="144" text-anchor="middle">flip sign of</text><text class="sm" x="575" y="158" text-anchor="middle">all zeros</text>
+<rect class="gateq" x="640" y="26" width="64" height="200" rx="4"/><text class="bt" x="672" y="124" text-anchor="middle">A</text><text class="sm" x="672" y="144" text-anchor="middle">redo</text>
+<rect class="gate" x="770" y="190" width="32" height="32" rx="4"/><text class="bt" x="786" y="211" text-anchor="middle">M</text>
+</svg><figcaption>Only the flag qubit is measured. Each pass through the dashed block uses the failure model twice, so the number of Grover repetitions is the cost that matters.</figcaption></figure>
+<p class="eq">A|0⟩ = √(1 − a) |safe⟩|0⟩ + √a |failed⟩|1⟩,&nbsp;&nbsp; a = P<sub>f</sub><small>the failure probability is the squared amplitude on flag = 1</small></p>
+<h3>Why repeating the block helps</h3>
+<figure class="narrow"><svg viewBox="0 0 420 300" role="img" aria-label="A quarter circle with three rays at angles theta, three theta and five theta from the horizontal axis. Each Grover block rotates the state by two theta toward the failed axis.">
+<g class="wire"><line x1="60" y1="250" x2="300" y2="250"/><line x1="60" y1="250" x2="60" y2="30"/></g>
+<path class="arc" d="M 260 250 A 200 200 0 0 0 60 50"/>
+<g class="ray"><line x1="60" y1="250" x2="255.6" y2="208.4"/><line x1="60" y1="250" x2="221.8" y2="132.4"/><line x1="60" y1="250" x2="160" y2="76.8"/></g>
+<g class="dot"><circle cx="255.6" cy="208.4" r="4.5"/><circle cx="221.8" cy="132.4" r="4.5"/><circle cx="160" cy="76.8" r="4.5"/></g>
+<g class="lab"><text x="264" y="204">after A: angle θ</text><text x="230" y="128">one block: 3θ</text><text x="168" y="72">two blocks: 5θ</text></g>
+<g class="bs"><text x="180" y="270" text-anchor="middle">amplitude on "did not fail"</text><text x="46" y="140" text-anchor="middle" transform="rotate(-90 46 140)">amplitude on "failed"</text></g>
+</svg><figcaption>The state sits at a small angle θ with sin²θ = P_f. Every Grover block rotates it by a further 2θ. Measuring the flag after k blocks gives 1 with probability sin²((2k+1)θ), so small probabilities are magnified into ones that are easy to measure.</figcaption></figure>
+<p class="eq">Q = A S<sub>0</sub> A<sup>†</sup> S<sub>f</sub>,&nbsp;&nbsp; P(flag = 1 after k blocks) = sin²((2k + 1) θ)<small>the estimator fits θ from runs at several k</small></p>
+<p>For this segment θ is @@THETA@@ radians, so about @@K_OPT@@ blocks would rotate the state all the way to "failed". Classical sampling needs about 1/ε² model runs to reach error ε. Amplitude estimation needs about 1/ε queries. That saving is proven. It is not proven to beat the best classical method on a given problem.</p>
+<h3>What the tests show</h3>
+<div class="legend"><span><i style="background:var(--s-is)"></i>Importance sampling</span><span><i style="background:var(--s-qae)"></i>Ideal amplitude estimation</span><span><i style="background:var(--s-sus)"></i>Subset simulation (draft)</span><span><i style="background:var(--s-mc)"></i>Plain Monte Carlo</span></div>
+<figure>@@CHART_EST@@<figcaption>Ideal amplitude estimation (noiseless, perfect oracle) needs far fewer queries than plain Monte Carlo and is comparable to our draft subset simulation. Importance sampling guided by a design point beats it on this smooth four-variable problem. Hover a point for values.</figcaption></figure>
+<details><summary>Table view</summary><div class="scroll"><table><thead><tr><th>Method</th><th>Evaluations</th><th>Relative error</th></tr></thead><tbody>@@ROWS_EST@@</tbody></table></div></details>
+<ul>
+<li><b>Target failure probability:</b> @@REF@@ with the blend and 0.01 eV uncertainty, against @@REF0@@ with no hydrogen.</li>
+<li><b>Under 5% error:</b> importance sampling needs @@IS_EVALS@@ evaluations, including the @@FORM_EVALS@@ spent finding its design point. Ideal amplitude estimation needs @@QAE_QUERIES@@ queries. Plain Monte Carlo needs about @@MC_NEED@@.</li>
+<li><b>Circuit check:</b> the 9-qubit circuit returned @@IQAE_EST@@ against an exact grid value of @@GRID_P@@, using @@IQAE_Q@@ oracle queries on a simulator.</li>
+<li><b>Hardware reality:</b> one state preparation A is @@CX_A@@ two-qubit gates. Rotating fully needs about @@CX_NEED@@ two-qubit gates, far beyond today's devices.</li>
+<li><b>The oracle is a lookup table.</b> We decide which scenarios fail by evaluating all 256 classically, which already gives the answer. A real speedup needs the failure condition computed inside the circuit with reversible arithmetic.</li>
+</ul>
+<h3>Hardware rehearsal with gate noise</h3>
+<p>Real gate-level circuits on the stressed weld case, simulated with 0.3% two-qubit error. The estimate is usable only while the noisy column still tracks the ideal one.</p>
+<div class="scroll"><table><thead><tr><th colspan="4">4 qubits</th></tr><tr><th>Grover blocks</th><th>Two-qubit gates</th><th>Ideal P(1)</th><th>Noisy P(1)</th></tr></thead><tbody>@@SCAN4@@</tbody></table></div>
+<div class="scroll"><table><thead><tr><th colspan="4">6 qubits</th></tr><tr><th>Grover blocks</th><th>Two-qubit gates</th><th>Ideal P(1)</th><th>Noisy P(1)</th></tr></thead><tbody>@@SCAN6@@</tbody></table></div>
+<p>The 4-qubit instance tracks the ideal curve for a few blocks. The 6-qubit instance loses it after about 400 two-qubit gates. A device run should use the 4-qubit instance. The simulation assumes every qubit connects to every other, so a real device will do somewhat worse.</p></section>
+
+<section id="hardware"><h2>Hardware rehearsal on a device snapshot</h2>
+<p>Both IBM jobs are written and tested end to end against a noisy snapshot of ibm_fez, a 156-qubit Heron device. Nothing has run on a real device yet. Submitting needs your IBM account, which the scripts read from your saved credentials.</p>
+<h3>Job 1: amplitude estimation, 4 qubits</h3>
+<div class="scroll"><table><thead><tr><th>Grover blocks</th><th>Two-qubit gates after routing</th><th>Ideal P(1)</th><th>Measured P(1)</th></tr></thead><tbody>@@HWQ_ROWS@@</tbody></table></div>
+<p>The true value is 0.125. Plain sampling with no Grover blocks gives @@HWQ_K0@@. Adding one block gives @@HWQ_K1@@. Using all five depths gives @@HWQ_ALL@@, which is worse, because the deeper circuits are dominated by noise. On this device model the useful limit is one or two blocks.</p>
+<h3>Job 2: Part 1 sampling, 16 qubits</h3>
+<p>The circuit routes to @@HWS_2Q@@ two-qubit gates. Only @@HWS_GOOD@@% of shots keep the correct number of electrons. After the standard repair step the sampled subspace covers @@HWS_DIM@@ of 3,136 configurations and the energy error is @@HWS_ERR@@ mHa.</p>
+<p class="note">That good-looking error is not evidence of a quantum signal. As a control we fed the same post-processing uniformly random bitstrings, with no quantum computer involved. It covered @@HWS_CTRL_DIM@@ configurations and reached an error of @@HWS_CTRL_ERR@@ mHa. The test problem is small enough that noise alone fills the space. A meaningful run needs an active space too large for random guessing, at least 32 qubits.</p></section>
+
+<section id="limits"><h2>Assumptions made so far</h2><ul>
+<li>Embrittlement is modelled as hydrogen-enhanced decohesion only. Fracture energy falls linearly with hydrogen coverage. Plasticity-based mechanisms are ignored.</li>
+<li>Toughness scales as the square root of fracture energy (Griffith). This overstates the effect in ductile pipeline steel.</li>
+<li>Fugacity equals partial pressure, and there is one trap type in equilibrium with the lattice.</li>
+<li>Failure means static fracture of an existing flaw. There is no fatigue crack growth and no plastic-collapse check, both of which HELPR includes.</li>
+<li>The flaw is assumed present. The result is a conditional probability, not a rate per mile.</li>
+<li>The quantum grid uses 3 + 3 + 2 qubits with pressure fixed at its mean. The coarse grid shifts the answer by about @@GRID_ERR@@% from the continuous value.</li>
+</ul>
+<h2>Bottlenecks and hurdles</h2><ul>
+<li><b>The chemistry is the hard part.</b> With automated active-space selection the iron and hydrogen curve now dissociates correctly, but bond energies still swing by more than an electron volt with basis set and method. A trustworthy trap energy needs a specialist and far larger calculations.</li>
+<li><b>The small sampling test cannot show a quantum signal.</b> Random bitstrings do as well as the device model on 16 qubits.</li>
+<li><b>The sampling method stalls</b> about ten times above chemical accuracy on the test molecule, behind a standard classical method.</li>
+<li><b>The accuracy target is demanding.</b> The main finding needs about 0.01 eV, tighter than chemical accuracy, and real trap sites vary physically.</li>
+<li><b>Importance sampling is a strong rival</b> whenever there is one dominant failure point, as here.</li>
+<li><b>The bridge is a long chain of models.</b> Each link is published, but the chain from one binding energy to a pipe failure probability has one supporting measurement and one contradicting it.</li>
+</ul>
+<h2>Next steps</h2><ul>
+<li>Add HELPR's failure assessment diagram and fatigue growth, so the limit state matches how integrity engineers assess a flaw.</li>
+<li>Submit the two prepared jobs to a real IBM device and compare with the snapshot results.</li>
+<li>Scale the sampling job to a 32-qubit active space, where the random control should fail.</li>
+<li>Add a case with several failure modes, where importance sampling is weaker.</li>
+</ul></section>
+</main></body></html>

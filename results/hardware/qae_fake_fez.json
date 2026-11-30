@@ -1,0 +1,54 @@
+{
+  "backend": "fake_fez",
+  "two_qubit_gates": [
+    19,
+    47,
+    87,
+    119,
+    159
+  ],
+  "depth": [
+    72,
+    175,
+    312,
+    426,
+    563
+  ],
+  "shots": 4000,
+  "p_true": 0.125,
+  "rows": [
+    {
+      "k": 0,
+      "two_qubit_gates": 19,
+      "p_ideal": 0.12500000000000003,
+      "p_measured": 0.13975
+    },
+    {
+      "k": 1,
+      "two_qubit_gates": 47,
+      "p_ideal": 0.7812500000000001,
+      "p_measured": 0.7325
+    },
+    {
+      "k": 2,
+      "two_qubit_gates": 87,
+      "p_ideal": 0.9453124999999999,
+      "p_measured": 0.83875
+    },
+    {
+      "k": 3,
+      "two_qubit_gates": 119,
+      "p_ideal": 0.330078125,
+      "p_measured": 0.40175
+    },
+    {
+      "k": 4,
+      "two_qubit_gates": 159,
+      "p_ideal": 0.01220703125000009,
+      "p_measured": 0.23025
+    }
+  ],
+  "estimate_k0_only": 0.13975,
+  "estimate_mle_k_le_1": 0.11540561332252612,
+  "estimate_mle_all_k": 0.14071556079764588
+}

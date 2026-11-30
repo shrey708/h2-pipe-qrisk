@@ -1,0 +1,17 @@
+{
+  "backend": "fake_fez",
+  "qubits": 16,
+  "two_qubit_gates": 232,
+  "depth": 229,
+  "device_qubits_touched": 16,
+  "shots": 2000,
+  "fraction_with_correct_electron_count": 0.4155,
+  "subspace_dim": 2600,
+  "full_dim": 3136,
+  "e_exact": -107.67708539121458,
+  "error_mHa": 0.35464305935306584,
+  "random_bitstring_control": {
+    "subspace_dim": 3136,
+    "error_mHa": -3.566356099327095e-07
+  }
+}

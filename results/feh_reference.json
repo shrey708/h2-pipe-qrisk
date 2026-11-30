@@ -1,0 +1,105 @@
+{
+  "what": "Bond energy D_e of the FeH molecule (Fe + H -> FeH), eV. Ranges are over the bond lengths scanned (1.55-1.65 A).",
+  "provenance": "Run on 2026-11-28 with scripts/feh_active_space.py, feh_coupled_cluster.py, feh_dft.py (PySCF 2.15). Values transcribed from the run logs.",
+  "rows": [
+    {
+      "method": "Hartree-Fock (UHF)",
+      "basis": "def2-SVP",
+      "lo": 1.33,
+      "hi": 1.47,
+      "note": ""
+    },
+    {
+      "method": "Hartree-Fock (UHF)",
+      "basis": "def2-TZVP",
+      "lo": 1.06,
+      "hi": 1.13,
+      "note": ""
+    },
+    {
+      "method": "DFT, six functionals",
+      "basis": "def2-TZVP",
+      "lo": 0.842,
+      "hi": 2.101,
+      "note": "atom SCF did not converge for 4 of 6 functionals"
+    },
+    {
+      "method": "CASSCF(9e,7o)",
+      "basis": "def2-SVP",
+      "lo": 3.0,
+      "hi": 3.11,
+      "note": "AVAS active space, state-averaged"
+    },
+    {
+      "method": "CASSCF(9e,7o)",
+      "basis": "def2-TZVP",
+      "lo": 1.78,
+      "hi": 2.45,
+      "note": "state ordering changes between bond lengths"
+    },
+    {
+      "method": "NEVPT2 on CASSCF",
+      "basis": "def2-SVP",
+      "lo": 3.02,
+      "hi": 3.04,
+      "note": ""
+    },
+    {
+      "method": "NEVPT2 on CASSCF",
+      "basis": "def2-TZVP",
+      "lo": 1.84,
+      "hi": 2.73,
+      "note": "state ordering changes between bond lengths"
+    },
+    {
+      "method": "CCSD(T)",
+      "basis": "def2-SVP",
+      "lo": 3.19,
+      "hi": 3.5,
+      "note": "spin contamination"
+    },
+    {
+      "method": "CCSD(T)",
+      "basis": "def2-TZVP",
+      "lo": 2.17,
+      "hi": 2.19,
+      "note": "coupled-cluster iterations not converged"
+    }
+  ],
+  "dft_by_functional": {
+    "pbe": {
+      "De_eV": 0.944,
+      "r": 1.58
+    },
+    "blyp": {
+      "De_eV": 0.912,
+      "r": 1.58
+    },
+    "tpss": {
+      "De_eV": 0.842,
+      "r": 1.58
+    },
+    "b3lyp": {
+      "De_eV": 2.101,
+      "r": 1.66
+    },
+    "pbe0": {
+      "De_eV": 1.949,
+      "r": 1.58
+    },
+    "tpssh": {
+      "De_eV": 0.998,
+      "r": 1.58
+    }
+  },
+  "experiment_D0": {
+    "value": 1.59,
+    "pm": 0.08,
+    "source": "Schultz and Armentrout 1991, quoted in arXiv:astro-ph/0305162"
+  },
+  "best_theory_D0": {
+    "value": 1.86,
+    "source": "DeYonker and Allen, J. Chem. Phys. 2012 (focal point analysis)"
+  },
+  "sanity": "Active-space curve dissociates correctly: D_e at 6.0 A is -0.01 eV in both basis sets."
+}
