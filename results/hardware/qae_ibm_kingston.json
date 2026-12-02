@@ -1,0 +1,54 @@
+{
+  "backend": "ibm_kingston",
+  "two_qubit_gates": [
+    13,
+    55,
+    97,
+    139,
+    183
+  ],
+  "depth": [
+    58,
+    199,
+    331,
+    467,
+    609
+  ],
+  "shots": 4000,
+  "p_true": 0.125,
+  "rows": [
+    {
+      "k": 0,
+      "two_qubit_gates": 13,
+      "p_ideal": 0.12500000000000003,
+      "p_measured": 0.13275
+    },
+    {
+      "k": 1,
+      "two_qubit_gates": 55,
+      "p_ideal": 0.7812500000000001,
+      "p_measured": 0.69725
+    },
+    {
+      "k": 2,
+      "two_qubit_gates": 97,
+      "p_ideal": 0.9453124999999999,
+      "p_measured": 0.7925
+    },
+    {
+      "k": 3,
+      "two_qubit_gates": 139,
+      "p_ideal": 0.330078125,
+      "p_measured": 0.41825
+    },
+    {
+      "k": 4,
+      "two_qubit_gates": 183,
+      "p_ideal": 0.01220703125000009,
+      "p_measured": 0.2645
+    }
+  ],
+  "estimate_k0_only": 0.13275,
+  "estimate_mle_k_le_1": 0.10741117452904221,
+  "estimate_mle_all_k": 0.14228662781670812
+}

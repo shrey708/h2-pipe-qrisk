@@ -1,0 +1,8 @@
+{
+  "backend": "ibm_kingston",
+  "qubits": 16,
+  "two_qubit_gates": 222,
+  "depth": 249,
+  "device_qubits_touched": 16,
+  "job_id": "dc7mtgvm9nnc73d7ks70"
+}

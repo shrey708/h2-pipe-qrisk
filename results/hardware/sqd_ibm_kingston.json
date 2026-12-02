@@ -1,0 +1,17 @@
+{
+  "backend": "ibm_kingston",
+  "qubits": 16,
+  "two_qubit_gates": 222,
+  "depth": 249,
+  "device_qubits_touched": 16,
+  "shots": 4000,
+  "fraction_with_correct_electron_count": 0.33,
+  "subspace_dim": 3080,
+  "full_dim": 3136,
+  "e_exact": -107.67708539107392,
+  "error_mHa": 0.0011105302064606803,
+  "random_bitstring_control": {
+    "subspace_dim": 3136,
+    "error_mHa": -4.872333647654159e-07
+  }
+}
