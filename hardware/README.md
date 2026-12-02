@@ -52,3 +52,23 @@ SQD on N2 / CAS(10e,8o), 16 qubits (`results/hardware/sqd_ibm_kingston.json`):
 - The recovered subspace has dimension 3,080 out of a full space of 3,136, so the diagonalisation is effectively exact (error 0.001 mHa).
 - The random-bitstring control is also exact.
 - As expected, this is a working pipeline, not evidence of a quantum advantage. That needs active spaces beyond exact diagonalisation.
+
+## 32-qubit SQD on ibm_kingston (1 December 2026)
+
+`sqd32_job.py`: N2 at 1.2 A, cc-pVDZ, CAS(10e,16o), 32 qubits, 19,079,424 determinants.
+LUCJ circuit with heavy-hex-friendly pair interactions: 813 two-qubit gates, depth 505,
+20,000 shots, 8 s of QPU time (job `dc7nu3tpv6mc73bsq3vg`). Exact CASCI: 70 s on a laptop.
+
+| Samples per batch | Device samples | Noiseless circuit samples | Random bitstrings |
+|---|---|---|---|
+| 300 (subspace about 1.3% of the space) | 16.2 mHa | 167 mHa (270 configurations) | 35.9 mHa |
+| 1,000 (subspace 6 to 8%) | 5.6 mHa | 167 mHa | 6.5 mHa |
+
+For reference: Hartree-Fock error 245 mHa, CCSD error 10.6 mHa. Only 4.6% of device shots had
+the right electron count; configuration recovery repairs the rest.
+
+Reading: at equal subspace size the device samples beat random ones by about 2x, and with more
+samples SQD beats CCSD. But the noiseless circuit state is 99.5% Hartree-Fock (33 distinct
+bitstrings in 20,000 samples), so the device's advantage over random comes from noise spreading
+samples around the reference state, not from the circuit's quantum state. This is a stronger test
+of the workflow than the 16-qubit run, and still not a quantum advantage.

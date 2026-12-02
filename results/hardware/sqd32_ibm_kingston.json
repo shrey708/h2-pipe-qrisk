@@ -1,0 +1,60 @@
+{
+  "system": "N2 1.2 A cc-pVDZ CAS(10e,16o)",
+  "qubits": 32,
+  "full_dim": 19079424,
+  "shots": 20000,
+  "fraction_correct_electron_count": 0.04645,
+  "e_casci": -109.15931876151419,
+  "hf_error_mHa": 245.26678646283528,
+  "ccsd_error_mHa": 10.556845712372365,
+  "rows": [
+    {
+      "samples_per_batch": 300,
+      "hardware": {
+        "error_mHa": 16.16584376102992,
+        "subspace_dim": 255780,
+        "fraction_of_space": 0.013406065088757397
+      },
+      "ideal_lucj": {
+        "error_mHa": 167.11722991895783,
+        "subspace_dim": 270,
+        "fraction_of_space": 1.4151370607414563e-05
+      },
+      "random": {
+        "error_mHa": 35.90248881781122,
+        "subspace_dim": 243500,
+        "fraction_of_space": 0.01276243978853869
+      }
+    },
+    {
+      "samples_per_batch": 1000,
+      "hardware": {
+        "error_mHa": 5.640647189565584,
+        "subspace_dim": 1086386,
+        "fraction_of_space": 0.05694018855076547
+      },
+      "ideal_lucj": {
+        "error_mHa": 167.11722991895783,
+        "subspace_dim": 270,
+        "fraction_of_space": 1.4151370607414563e-05
+      },
+      "random": {
+        "error_mHa": 6.52141023070385,
+        "subspace_dim": 1498408,
+        "fraction_of_space": 0.07853528492264757
+      }
+    }
+  ],
+  "qpu_seconds": 8,
+  "job_id": "dc7nu3tpv6mc73bsq3vg",
+  "two_qubit_gates": 813,
+  "depth": 505,
+  "diagnostics": {
+    "noiseless_lucj_hartree_fock_weight": 0.9946,
+    "noiseless_unique_bitstrings_of_20000": 33,
+    "hardware_unique_bitstrings_of_20000": 19715,
+    "hardware_hartree_fock_count": 48,
+    "classical_casci_seconds_on_laptop": 70,
+    "reading": "Device samples beat random bitstrings at equal subspace size, but the noiseless circuit is 99.5% Hartree-Fock, so the benefit comes from noise spreading samples near the reference, not from the circuit's quantum state. Not a quantum advantage: exact CASCI took 70 s on a laptop."
+  }
+}
