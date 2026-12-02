@@ -40,3 +40,7 @@ python -m pytest -q
 - `docs/pipeline.drawio`: editable pipeline diagram.
 
 Results are a sensitivity study conditional on an existing flaw, not a field failure rate.
+
+## Where quantum could win
+
+See `docs/QUANTUM_CASE.md` for the conditions under which each quantum part could beat classical methods, with break-even points fitted to our runs (`scripts/breakeven.py`, `results/breakeven.json`).

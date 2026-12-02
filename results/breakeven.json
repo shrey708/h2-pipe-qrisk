@@ -1,0 +1,34 @@
+{
+  "pf": 1.6228399367994825e-05,
+  "c_mc": 61619.371629020345,
+  "c_is": 6.240009070809218,
+  "c_is_points": [
+    7.3,
+    7.5,
+    5.4,
+    6.2,
+    4.9
+  ],
+  "c_sus": 769.4311787150746,
+  "c_sus_points": [
+    2644.3,
+    699.5,
+    684.6,
+    839.3
+  ],
+  "c_qae": 4108.942441578323,
+  "c_qae_points": [
+    3960.3,
+    4016.5,
+    4292.9,
+    4373.5,
+    3917.0,
+    4620.8,
+    4081.6,
+    4136.3
+  ],
+  "crossover_eps_vs_mc": 14.996406619254362,
+  "crossover_eps_vs_is": 0.001518641149037929,
+  "crossover_eps_vs_sus": 0.1872577164696231,
+  "note": "Ideal, noiseless query counts on the continuous failure probability. Excludes the grid bias and the cost of each fault-tolerant oracle call."
+}
